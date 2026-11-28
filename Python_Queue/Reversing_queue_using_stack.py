@@ -35,15 +35,20 @@ class queue:
         else:
             self.rear.next = new_node
             self.rear = new_node
-    def dequeue (self):
-        temp = self.front
-        dequeued_data = temp.data
+   
+    def dequeue(self):
+        if self.isempty():
+            print("Queue is empty")
+            return None
+
+        dequeued_element = self.front.data
         self.front = self.front.next
+
+        # If queue becomes empty
         if self.front is None:
-            # print("Queue is Empty")
             self.rear = None
-        temp = None
-        return dequeued_data
+
+        return dequeued_element
     
     def printqueue(self):
         curr = self.front
