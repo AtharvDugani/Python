@@ -1,19 +1,21 @@
-import threading
-import time
-def task1(name):
-    print("Task1 started")
-    time.sleep(3)
-    print(name)
-    print("Task1 finished")
-def task2():
-    print("Task2 started")
-    time.sleep(2)
-    print("Task2 finished")
+class Student:
+    def __init__(self, name, rollno, marks):
+        self.name = name
+        self.rollno = rollno
+        self.marks = marks
 
-t1 = threading.Thread(target=task1, args=("Atharv", ))
-t2 = threading.Thread(target=task2)
+    def display(self):
+        print("Name:", self.name)
+        print("Roll No:", self.rollno)
+        print("Marks:", self.marks)
 
-t1.start()
-t2.start()
-t1.join()
-t2.join()
+
+# Creating objects
+s1 = Student("Atharv", 101, 95)
+s2 = Student("Tanaya", 102, 90)
+
+# Calling methods
+s1.display()
+print()
+
+s2.display()
