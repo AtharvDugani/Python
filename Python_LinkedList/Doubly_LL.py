@@ -3,6 +3,7 @@ class Node:
         self.data = data
         self.next = None
         self.prev = None
+
 class LinkedList:
     def __init__(self):
         self.head = None

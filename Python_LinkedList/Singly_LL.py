@@ -31,6 +31,9 @@ class LinkedList:
         curr = self.head
         for i in range(1, n-1):
             curr = curr.next
+            if curr.next is None:
+                curr.next = NewNode
+                return
         NewNode.next = curr.next
         curr.next = NewNode
         
@@ -78,7 +81,12 @@ list.append(30)
 list.print_list()
 
 list.insert(40, 3)
+list.print_list()
 list.insert(25,3)
+list.print_list()
+list.insert(100,8)
+list.print_list()
+
 list.print_list()
 
 print(list.search_element(20))

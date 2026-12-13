@@ -40,7 +40,7 @@ class BST:
         arr.append(root)
         while count < len(arr):
             node_counter = len(arr) - count
-            print("\n level: ", level,end=" ")
+            print("\n level ", level,":",end=" ")
             for i in range(node_counter):
                 temp = arr[count] # access the node in the array using count
                 count += 1 # increment the counter
@@ -51,6 +51,7 @@ class BST:
                 if temp.right:
                     arr.append(temp.right)
             level += 1
+        print("\nHeight of the tree: ", level-1)
     def inorder(self, temp):
         if temp is not None:
             self.inorder(temp.left)
