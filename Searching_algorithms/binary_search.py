@@ -1,15 +1,16 @@
-def binary_search(arr, target):
+def binary_search(arr, key):
     low = 0
-    high = len(arr) -1
+    high = len(arr)-1
     while low <= high:
         mid = (low + high) // 2
-        if arr[mid] == target:
+        if arr[mid] == key:
             return mid
-        elif arr[mid] < target:
+        elif arr[mid] < key:
             low = mid +1
         else:
-            high = mid -1
+            high = mid-1
     return -1
+
 n = int(input("Enter the size of array: "))
 arr = []
 for i in range(n):
@@ -18,5 +19,9 @@ for i in range(n):
 target = int(input("Enter a number to find in the array: "))
 
 print("Sorted Array: ",sorted(arr))
-print("Found the element at index:",binary_search(sorted(arr),target))
+index = binary_search(sorted(arr),target)
+if index != -1:
+    print("Found the element at index:",index)
+else:
+    print("Element is not in the array")
 
